@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="집중과 휴식을 위한 작은 포모도로 타이머" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <main class="app-shell">
+    <section class="timer-panel" aria-labelledby="timer-title">
+      <h1 id="timer-title">집중하고 쉬기</h1>
+
+      <div class="mode-tabs" role="group" aria-label="타이머 모드">
+        <button class="mode-button active" data-mode="focus" type="button">집중</button>
+        <button class="mode-button" data-mode="break" type="button">휴식</button>
+      </div>
+
+      <div class="timer-face" id="timer-face" aria-live="polite">
+        <div class="timer-inner">
+          <div class="time" id="time">25:00</div>
+          <div class="status" id="status">집중 준비</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="start-pause" type="button">시작</button>
+        <button class="secondary" id="reset" type="button">초기화</button>
+      </div>
+
+      <div class="duration-controls" aria-label="타이머 시간 설정">
+        <label>
+          <span>집중</span>
+          <input id="focus-minutes" min="1" max="90" type="number" value="25" />
+          <small>분</small>
+        </label>
+        <label>
+          <span>휴식</span>
+          <input id="break-minutes" min="1" max="60" type="number" value="5" />
+          <small>분</small>
+        </label>
+      </div>
+
+      <div class="complete-panel" id="complete-panel" role="status" aria-live="assertive" hidden>
+        <strong id="complete-title">집중 끝</strong>
+        <span id="complete-message">숨 좀 돌릴 시간이에요.</span>
+        <button class="secondary" id="dismiss-complete" type="button">확인</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
